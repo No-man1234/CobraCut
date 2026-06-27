@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CobraCut - Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700;9..40,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e3e3de",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "secondary": "#855300",
+                        "inverse-on-surface": "#f1f1ec",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#474646",
+                        "primary-fixed": "#ffdad6",
+                        "secondary-fixed": "#ffddb8",
+                        "outline": "#8f6f6c",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "outline-variant": "#e4beb9",
+                        "surface": "#fafaf5",
+                        "on-surface": "#1a1c19",
+                        "tertiary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#b91c1c",
+                        "surface-bright": "#fafaf5",
+                        "surface-container-high": "#e8e8e3",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "tertiary-container": "#5f5e5e",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fafaf5",
+                        "primary-container": "#b91c1c",
+                        "on-secondary-container": "#684000",
+                        "on-tertiary-container": "#dbd8d7",
+                        "primary": "#93000b",
+                        "inverse-surface": "#2f312e",
+                        "inverse-primary": "#ffb4ab",
+                        "secondary-container": "#fea619",
+                        "surface-dim": "#dadad5",
+                        "surface-container-low": "#f4f4ef",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#410002",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-background": "#1a1c19",
+                        "on-primary-container": "#ffcdc7",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-surface-variant": "#5b403d",
+                        "surface-container-highest": "#e3e3de",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eeeee9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px",
+                        "max-width": "1265px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "label-bold": ["DM Sans"],
+                        "display-xl": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["DM Sans"],
+                        "headline-lg": ["DM Sans"],
+                        "display-xl-mobile": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-xl": ["90px", { "lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.65", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-xl-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fafaf5;
+            color: #1a1c19;
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(17, 17, 17, 0.1);
+        }
+        
+        .dark-glass-panel {
+            background: rgba(26, 28, 25, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cobra-divider {
+            height: 0.5px;
+            background: linear-gradient(90deg, transparent 0%, rgba(17, 17, 17, 0.2) 50%, transparent 100%);
+        }
+
+        .hover-lift {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: scale(1.02);
+        }
+
+        .metric-badge {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+            border: 0.5px solid rgba(245, 158, 11, 0.2);
+        }
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.4s;
+            animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-nav {
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        backdrop-filter 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        a, button, .glass-panel {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/40 dark:bg-surface/40 backdrop-blur-[20px] border-b-[0.5px] border-on-surface/10 transition-all duration-500 ease-in-out" id="main-nav">
+<div class="flex justify-between items-center max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop h-20">
+<a class="font-display-xl-mobile text-[24px] font-black text-primary uppercase tracking-tighter" href="index.html">CobraCut</a>
+<div class="hidden md:flex space-x-gutter">
+<a class="text-on-surface/80 dark:text-on-surface/80 hover:text-primary transition-colors duration-200 font-label-bold text-label-bold" href="services.html">Services</a>
+<a class="text-on-surface/80 dark:text-on-surface/80 hover:text-primary transition-colors duration-200 font-label-bold text-label-bold" href="work.html">Work</a>
+<a class="text-on-surface/80 dark:text-on-surface/80 hover:text-primary transition-colors duration-200 font-label-bold text-label-bold" href="about.html">About</a>
+<a class="text-on-surface/80 dark:text-on-surface/80 hover:text-primary transition-colors duration-200 font-label-bold text-label-bold" href="contact.html">Contact</a>
+</div>
+<button class="hidden md:inline-flex items-center justify-center bg-primary-container text-white px-6 py-3 rounded-lg font-label-bold text-label-bold hover:scale-[1.02] transition-transform duration-200 ease-in-out" onclick="window.location.href='contact.html'">
+                Start a Project
+            </button>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-[140px] pb-section-gap px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto w-full">
+<!-- Header Section -->
+<section class="mb-section-gap text-center max-w-3xl mx-auto">
+<h1 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface mb-stack-md leading-tight">Recent <span class="text-primary">Operations</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg">Surgical precision. Measurable impact. Explore the campaigns where we executed flawless strategy to dominate market share.</p>
+<div class="cobra-divider w-full"></div>
+</section>
+<!-- Filters -->
+<section class="mb-stack-lg flex flex-wrap justify-center gap-4">
+<button class="px-5 py-2 rounded-full border border-primary text-primary font-label-bold text-label-bold bg-primary/5 hover:bg-primary/10 transition-colors">All Operations</button>
+<button class="px-5 py-2 rounded-full border border-on-surface/20 text-on-surface font-label-bold text-label-bold hover:bg-surface-variant transition-colors">Performance Mktg</button>
+<button class="px-5 py-2 rounded-full border border-on-surface/20 text-on-surface font-label-bold text-label-bold hover:bg-surface-variant transition-colors">Growth Hacking</button>
+<button class="px-5 py-2 rounded-full border border-on-surface/20 text-on-surface font-label-bold text-label-bold hover:bg-surface-variant transition-colors">Conversion Rate Opt</button>
+</section>
+<!-- Portfolio Grid (Dark Aesthetic as requested) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-section-gap">
+<!-- Project Card 1 -->
+<div class="dark-glass-panel rounded-xl overflow-hidden hover-lift group flex flex-col">
+<div class="h-64 overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 ease-in-out" data-alt="A futuristic, high-tech dashboard interface displayed on a sleek, dark metallic tablet device, glowing with intense crimson red accents and sharp, minimal data visualizations. High contrast, premium, engineered aesthetic on a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaK3cDJc-_0EW40Yotcabk92YYxj5VN5LZFnCXhadoNgb4WMWMfKqvzbvHgF0hy4ivvo1rhY3HWUMFoeVdCaznTVsXLTidOfE-xYZvjbNXBXnyq4yu4lDMH6-aWvQ6_B9wafjXeiGSPE6aHRgPRtmp2uYr6YnifBp7ds-ziPK3suBIwe26G5kUxQa5b-aJgK9CjrCFCgNP14sZxttmTguFetZMHVcimymDmdB7aaMwK17gTeanXe0AyFAMMUvFaTV4VDBIrEzbF0Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1a1c19] to-transparent"></div>
+<div class="absolute bottom-4 left-6 flex gap-2">
+<span class="metric-badge px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase backdrop-blur-md">+340% ROI</span>
+</div>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between text-white">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-white">Project Apex</h3>
+<span class="text-surface-variant/60 font-label-bold text-xs uppercase tracking-widest">Performance</span>
+</div>
+<p class="font-body-md text-body-md text-surface-variant/80 mb-6 line-clamp-3">Aggressive market penetration strategy for a series B fintech startup. Scaled user acquisition while halving CPA through predictive targeting models.</p>
+</div>
+<div class="pt-4 border-t border-white/10 flex justify-between items-center mt-auto">
+<div class="flex flex-col">
+<span class="text-xs text-surface-variant/50 uppercase tracking-widest font-label-bold mb-1">CPA Target</span>
+<span class="font-bold text-white text-lg">-52%</span>
+</div>
+<button class="flex items-center gap-2 text-primary-fixed-dim hover:text-white transition-colors font-label-bold text-label-bold group-hover:translate-x-1 duration-200">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="dark-glass-panel rounded-xl overflow-hidden hover-lift group flex flex-col">
+<div class="h-64 overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500 ease-in-out" data-alt="A stylized, glowing red holographic projection of a global map on a dark, brushed metal surface. Intricate technical lines and data points illuminate key cities, suggesting global reach and precision targeting. Premium, dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4fxF-ubsiXsaiCo94xuinS21MoXAj1I5V_IyKiLwwpML7n_EI80LjdFg4ds-teaBODi4xzlGQxRqSwnFsZtdMeuWjGHXBa8Kk_e5IgX3A5ETIrj0bGRanmqw5M9bNcIWgNOI232-ehs5QXepGcQrJK6vlGldhaltd7hv8fx7ZiDcX1Jt59yLZGrrTdyHSGSB2qKsy9ydB1o4pP-x4cVCnddQ_2QkIf3TFx8cLeASN5e3TG7dpQA2yDBGzlTpT0Y4zYgS2sDQwi2A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1a1c19] to-transparent"></div>
+<div class="absolute bottom-4 left-6 flex gap-2">
+<span class="metric-badge px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase backdrop-blur-md">8.4x ROAS</span>
+</div>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between text-white">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-white">Global Reach Initiative</h3>
+<span class="text-surface-variant/60 font-label-bold text-xs uppercase tracking-widest">Growth</span>
+</div>
+<p class="font-body-md text-body-md text-surface-variant/80 mb-6 line-clamp-3">International expansion campaign leveraging localized ad creative and deep audience segmentation to dominate European markets within Q3.</p>
+</div>
+<div class="pt-4 border-t border-white/10 flex justify-between items-center mt-auto">
+<div class="flex flex-col">
+<span class="text-xs text-surface-variant/50 uppercase tracking-widest font-label-bold mb-1">Conv. Rate</span>
+<span class="font-bold text-white text-lg">+112%</span>
+</div>
+<button class="flex items-center gap-2 text-primary-fixed-dim hover:text-white transition-colors font-label-bold text-label-bold group-hover:translate-x-1 duration-200">
+                            View Case Study <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="glass-panel rounded-xl p-12 text-center max-w-4xl mx-auto relative overflow-hidden">
+<!-- Decorative accent -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+<div class="relative z-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md">Ready to dominate?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl mx-auto">Stop wasting budget on fluffy creative. Let's engineer a precise attack on your growth targets.</p>
+<button class="bg-primary-container text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-lg hover-lift hover:bg-primary transition-colors text-lg" onclick="window.location.href='contact.html'">
+                    Start a Project
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg border-t border-on-surface/10 dark:border-on-surface-variant/10 bg-surface dark:bg-surface-dim">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto gap-stack-md">
+<div class="font-headline-md text-headline-md text-on-surface dark:text-on-surface-variant">
+                CobraCut
+            </div>
+<div class="text-on-surface-variant font-body-md text-body-md text-center md:text-left">
+                © 2024 CobraCut. Precision Marketing. All rights reserved.
+            </div>
+<nav class="flex gap-6 font-label-bold text-label-bold">
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 ease-in-out" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 ease-in-out" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 ease-in-out" href="#">Careers</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Sticky Header Shadow & Shrink Logic
+        const nav = document.getElementById('main-nav');
+        if (nav) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-sm', 'bg-surface/80');
+                    nav.classList.remove('bg-surface/40');
+                } else {
+                    nav.classList.remove('shadow-sm', 'bg-surface/80');
+                    nav.classList.add('bg-surface/40');
+                }
+            });
+        }
+    </script>
+</body></html>
+

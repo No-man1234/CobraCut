@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact - CobraCut</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e3e3de",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "secondary": "#855300",
+                        "inverse-on-surface": "#f1f1ec",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#474646",
+                        "primary-fixed": "#ffdad6",
+                        "secondary-fixed": "#ffddb8",
+                        "outline": "#8f6f6c",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "outline-variant": "#e4beb9",
+                        "surface": "#fafaf5",
+                        "on-surface": "#1a1c19",
+                        "tertiary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#b91c1c",
+                        "surface-bright": "#fafaf5",
+                        "surface-container-high": "#e8e8e3",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "tertiary-container": "#5f5e5e",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fafaf5",
+                        "primary-container": "#b91c1c",
+                        "on-secondary-container": "#684000",
+                        "on-tertiary-container": "#dbd8d7",
+                        "primary": "#93000b",
+                        "inverse-surface": "#2f312e",
+                        "inverse-primary": "#ffb4ab",
+                        "secondary-container": "#fea619",
+                        "surface-dim": "#dadad5",
+                        "surface-container-low": "#f4f4ef",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#410002",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-background": "#1a1c19",
+                        "on-primary-container": "#ffcdc7",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-surface-variant": "#5b403d",
+                        "surface-container-highest": "#e3e3de",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#eeeee9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "gutter": "32px",
+                        "stack-sm": "12px",
+                        "stack-md": "24px",
+                        "max-width": "1265px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "label-bold": ["DM Sans"],
+                        "display-xl": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["DM Sans"],
+                        "headline-lg": ["DM Sans"],
+                        "display-xl-mobile": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-xl": ["90px", { "lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.65", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-xl-mobile": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #fafaf5; color: #1a1c19; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(17, 17, 17, 0.1);
+            transition: all 0.2s ease-in-out;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(17, 17, 17, 0.2);
+        }
+        .input-field {
+            background: rgba(255, 255, 255, 0.4);
+            border: 0.5px solid rgba(17, 17, 17, 0.1);
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #b91c1c;
+            box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.1);
+        }
+        .cobra-divider {
+            height: 0.5px;
+            background: linear-gradient(90deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.2) 50%, rgba(17,17,17,0) 100%);
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/40 dark:bg-surface-container/40 backdrop-blur-md border-b border-on-surface/10 dark:border-on-surface-variant/10">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<a class="font-display-xl text-headline-md tracking-tighter text-primary dark:text-primary-fixed-dim" href="#">CobraCut</a>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface dark:text-on-surface-variant font-label-bold text-label-bold hover:scale-105 transition-all duration-200 ease-in-out hover:text-primary" href="#">Services</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-bold text-label-bold hover:scale-105 transition-all duration-200 ease-in-out hover:text-primary" href="#">Work</a>
+<a class="text-on-surface dark:text-on-surface-variant font-label-bold text-label-bold hover:scale-105 transition-all duration-200 ease-in-out hover:text-primary" href="#">About</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary font-label-bold text-label-bold hover:scale-105 transition-all duration-200 ease-in-out" href="#">Contact</a>
+</div>
+<button class="bg-primary-container text-on-error font-label-bold text-label-bold px-6 py-3 rounded-xl hover:scale-105 transition-transform duration-200 ease-in-out hidden md:block">Start a Project</button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap min-h-screen">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<header class="mb-stack-lg text-center md:text-left">
+<h1 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface mb-stack-sm">Initiate Contact</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Precision requires clear communication. Outline your mission brief below. Our tactical team will assess and respond within 24 hours.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Contact Form -->
+<div class="lg:col-span-7">
+<div class="glass-card rounded-xl p-6 md:p-8">
+<form class="space-y-stack-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2">Name</label>
+<input class="input-field w-full rounded-lg px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2">Company</label>
+<input class="input-field w-full rounded-lg px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="Acme Corp" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2">Email</label>
+<input class="input-field w-full rounded-lg px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="john@acme.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2">Budget Range</label>
+<select class="input-field w-full rounded-lg px-4 py-3 font-body-md text-on-surface">
+<option>$50k - $100k</option>
+<option>$100k - $250k</option>
+<option>$250k+</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-bold text-label-bold text-on-surface mb-2">Mission Brief</label>
+<textarea class="input-field w-full rounded-lg px-4 py-3 font-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="Detail your operational objectives..." rows="5"></textarea>
+</div>
+<div class="pt-4">
+<button class="bg-primary-container text-on-error font-label-bold text-label-bold px-8 py-4 rounded-xl hover:scale-105 transition-transform duration-200 ease-in-out w-full md:w-auto flex items-center justify-center gap-2" type="submit">
+                                    Send Brief <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Contact Info & Location -->
+<div class="lg:col-span-5 space-y-gutter">
+<div class="glass-card rounded-xl p-6 md:p-8 h-full flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Headquarters</h3>
+<div class="space-y-stack-sm mb-stack-lg">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="location_on">location_on</span>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">New York City</p>
+<p class="font-body-md text-body-md text-on-surface-variant">1 World Trade Center, Suite 45A<br/>New York, NY 10007</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+<p class="font-body-md text-body-md text-on-surface-variant">ops@cobracut.com</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="call">call</span>
+<p class="font-body-md text-body-md text-on-surface-variant">+1 (212) 555-0198</p>
+</div>
+</div>
+</div>
+<div class="w-full h-48 rounded-lg overflow-hidden border border-on-surface/10 relative">
+<div class="bg-cover bg-center w-full h-full" data-alt="A highly detailed, ultra-modern map visualization of lower Manhattan focused on the World Trade Center area. The style is technical and precision-oriented, using a light mode aesthetic with stark whites, subtle grays, and sharp crimson red accents to denote locations. The design should look like a sophisticated tactical interface." data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6n2y3LjJoiqR4fwGqNHol5FVQf2cKO7D_Mgi1olMIE8dwFXdS-9WJLpyGy0T2jBhJ3hd1sW0DNcAP9EbLl61NRgHSWM7Nu49YqibT_MPGNScAVJL6Lx96KR88qzyRH4ITk4UXWJNZDvoSjLfKMpqtxWJ9-7ftlelF5S12_B0Q-yXJQT4wuIt_uhdX3gz0Ngisot_iDxv8mIJTXKzSkms1kVwjMDs5iajzlJ21zj7HJHlGhuKHxwoWhxeTa0eGzVNBivZZEdCZbQw')"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface-dim w-full py-stack-lg border-t border-on-surface/10 dark:border-on-surface-variant/10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto gap-stack-md">
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-surface-variant">CobraCut</span>
+<div class="flex gap-gutter">
+<a class="font-label-bold text-label-bold text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 ease-in-out" href="#">Privacy Policy</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 ease-in-out" href="#">Terms of Service</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant dark:text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 ease-in-out" href="#">Careers</a>
+</div>
+<p class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim">© 2024 CobraCut. Precision Marketing. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

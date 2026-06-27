@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String?
+  role         Role          @default(VIEWER)
+  profile      Profile?
+  activityLogs ActivityLog[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSetting {
+  id           String   @id @default("global")
+  businessName String   @default("CobraCut")
+  tagline      String   @default("Precision Marketing Agency")
+  phone        String   @default("+1 (555) 019-2834")
+  email        String   @default("ops@cobracut.agency")
+  address      String   @default("100 Innovation Way, Suite 400, San Francisco, CA")
+  workingHours String   @default("Mon - Fri: 08:00 - 18:00 PST")
+  logoUrl      String?
+  faviconUrl   String?
+  socialLinks  Json     @default("{\"twitter\": \"https://twitter.com\", \"linkedin\": \"https://linkedin.com\", \"github\": \"https://github.com\"}")
+  brandColors  Json     @default("{\"primary\": \"#b91c1c\", \"surface\": \"#fafaf5\"}")
+  analyticsIds Json     @default("{\"gaId\": \"\"}")
+  updatedAt    DateTime @updatedAt
+}
+
+model SeoMetadata {
+  id             String   @id @default(uuid())
+  route          String   @unique // e.g. "/", "/about", "/services", "/work", "/contact"
+  title          String
+  description    String
+  keywords       String?
+  canonicalUrl   String?
+  ogImage        String?
+  twitterCard    String?  @default("summary_large_image")
+  structuredData Json?
+  updatedAt      DateTime @updatedAt
+}
+
+model Project {
+  id             String    @id @default(uuid())
+  title          String
+  slug           String    @unique
+  client         String
+  category       String
+  thumbnailUrl   String
+  galleryUrls    String[]
+  videoUrl       String?   // YouTube, Shorts, Vimeo, or direct video link
+  roiBadge       String?   // e.g. "+420% ROI"
+  cpaBadge       String?   // e.g. "CPA -35%"
+  description    String
+  completionDate DateTime  @default(now())
+  featured       Boolean   @default(false)
+  published      Boolean   @default(true)
+  displayOrder   Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Service {
+  id           String   @id @default(uuid())
+  title        String
+  slug         String   @unique
+  iconName     String   @default("campaign") // Material Symbol or Lucide icon name
+  description  String
+  featured     Boolean  @default(false)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Testimonial {
+  id           String   @id @default(uuid())
+  authorName   String
+  company      String
+  role         String
+  quote        String
+  rating       Int      @default(5)
+  photoUrl     String?
+  featured     Boolean  @default(true)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model TeamMember {
+  id           String   @id @default(uuid())
+  name         String
+  role         String
+  bio          String
+  photoUrl     String?
+  socialLinks  Json?
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PricingPlan {
+  id           String           @id @default(uuid())
+  name         String
+  price        String           // e.g. "$4,500/mo" or "Custom"
+  description  String
+  ctaText      String           @default("Initiate Protocol")
+  featured     Boolean          @default(false)
+  displayOrder Int              @default(0)
+  features     PricingFeature[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model PricingFeature {
+  id            String      @id @default(uuid())
+  pricingPlanId String
+  pricingPlan   PricingPlan @relation(fields: [pricingPlanId], references: [id], onDelete: Cascade)
+  featureText   String
+  included      Boolean     @default(true)
+}
+
+model Faq {
+  id           String   @id @default(uuid())
+  question     String
+  answer       String
+  category     String   @default("General")
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model BlogPost {
+  id               String   @id @default(uuid())
+  title            String
+  slug             String   @unique
+  excerpt          String
+  content          String   // Rich markdown or HTML
+  featuredImageUrl String?
+  tags             String[]
+  published        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  slug      String   @unique
+  type      String   @default("PROJECT") // PROJECT or BLOG
+  createdAt DateTime @default(now())
+}
+
+model MediaFile {
+  id        String   @id @default(uuid())
+  filename  String
+  url       String   @unique
+  sizeBytes Int
+  mimeType  String
+  folder    String   @default("root")
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  company   String?
+  budget    String?
+  message   String
+  read      Boolean  @default(false)
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action      String   // e.g. "PROJECT_CREATED", "USER_LOGIN"
+  description String
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+}
