@@ -31,19 +31,20 @@ export default function Navbar() {
   return (
     <nav
       id="main-nav"
-      className={`fixed top-0 w-full z-50 backdrop-blur-[20px] border-b-[0.5px] border-on-surface/10 transition-all duration-500 ease-in-out ${
-        scrolled ? 'shadow-sm bg-surface/80' : 'bg-surface/40'
+      className={`fixed top-0 w-full z-50 backdrop-blur-[20px] border-b-[0.5px] border-on-surface/10 transition-all duration-300 ease-in-out ${
+        scrolled || mobileMenuOpen ? 'shadow-md bg-surface text-on-surface' : 'bg-surface/60 text-on-surface'
       }`}
     >
-      <div className="flex justify-between items-center max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop h-20">
+      <div className="flex justify-between items-center max-w-max-width mx-auto px-6 md:px-12 h-20">
         <Link
           href="/"
+          onClick={() => setMobileMenuOpen(false)}
           className="font-display-xl-mobile text-[24px] font-black text-primary uppercase tracking-tighter"
         >
           CobraCut
         </Link>
 
-        <div className="hidden md:flex space-x-gutter">
+        <div className="hidden md:flex space-x-8">
           {navLinks.map((link) => {
             const isActive = pathname === link.href
             return (
@@ -52,7 +53,7 @@ export default function Navbar() {
                 href={link.href}
                 className={`transition-colors duration-200 font-label-bold text-label-bold ${
                   isActive
-                    ? 'text-primary'
+                    ? 'text-primary font-bold'
                     : 'text-on-surface/80 hover:text-primary'
                 }`}
               >
@@ -64,32 +65,38 @@ export default function Navbar() {
 
         <Link
           href="/contact"
-          className="hidden md:inline-flex items-center justify-center bg-primary-container text-white px-6 py-3 rounded-lg font-label-bold text-label-bold hover:scale-[1.02] transition-transform duration-200 ease-in-out"
+          className="hidden md:inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded-lg font-label-bold text-label-bold hover:scale-[1.02] transition-transform duration-200 ease-in-out shadow-md"
         >
           Start a Project
         </Link>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button with Reliable SVG */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-on-surface p-2"
-          aria-label="Toggle menu"
+          className="md:hidden text-on-surface p-2 focus:outline-none active:scale-95 transition-transform"
+          aria-label="Toggle navigation menu"
         >
-          <span className="material-symbols-outlined">
-            {mobileMenuOpen ? 'close' : 'menu'}
-          </span>
+          {mobileMenuOpen ? (
+            <svg className="w-7 h-7 text-on-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-7 h-7 text-on-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
         </button>
       </div>
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-surface border-b border-on-surface/10 px-margin-mobile py-6 flex flex-col gap-4 shadow-lg animate-fadeIn">
+        <div className="md:hidden w-full bg-surface border-t border-on-surface/10 px-6 py-8 flex flex-col gap-4 shadow-2xl animate-fadeIn">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-label-bold text-on-surface hover:text-primary py-2"
+              className="text-xl font-black tracking-tight text-on-surface hover:text-primary py-3 border-b border-on-surface/10 transition-colors block"
             >
               {link.name}
             </Link>
@@ -97,7 +104,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="inline-flex items-center justify-center bg-primary-container text-white px-6 py-3 rounded-lg font-label-bold text-label-bold text-center mt-2"
+            className="w-full inline-flex items-center justify-center bg-primary text-white px-6 py-4 rounded-xl font-label-bold text-sm uppercase tracking-wider text-center mt-4 shadow-lg hover:bg-primary/90 transition-all"
           >
             Start a Project
           </Link>
