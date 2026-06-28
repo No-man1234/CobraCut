@@ -36,7 +36,7 @@ export default async function AdminDashboardPage() {
             <span className="material-symbols-outlined text-primary">work</span>
           </div>
           <div className="text-3xl font-bold mt-4 text-white">{projectCount}</div>
-          <Link href="/admin/projects" className="text-xs text-primary mt-4 inline-block hover:underline">
+          <Link href="/portal-cbr/projects" className="text-xs text-primary mt-4 inline-block hover:underline">
             Manage Portfolio &rarr;
           </Link>
         </div>
@@ -47,7 +47,7 @@ export default async function AdminDashboardPage() {
             <span className="material-symbols-outlined text-primary">design_services</span>
           </div>
           <div className="text-3xl font-bold mt-4 text-white">{serviceCount}</div>
-          <Link href="/admin/services" className="text-xs text-primary mt-4 inline-block hover:underline">
+          <Link href="/portal-cbr/services" className="text-xs text-primary mt-4 inline-block hover:underline">
             Manage Capabilities &rarr;
           </Link>
         </div>
@@ -58,7 +58,7 @@ export default async function AdminDashboardPage() {
             <span className="material-symbols-outlined text-primary">mail</span>
           </div>
           <div className="text-3xl font-bold mt-4 text-white">{messageCount}</div>
-          <Link href="/admin/messages" className="text-xs text-primary mt-4 inline-block hover:underline">
+          <Link href="/portal-cbr/messages" className="text-xs text-primary mt-4 inline-block hover:underline">
             View Transmissions &rarr;
           </Link>
         </div>
@@ -77,7 +77,7 @@ export default async function AdminDashboardPage() {
       <div className="bg-[#1a1c19] border border-white/10 rounded-xl overflow-hidden">
         <div className="p-6 border-b border-white/10 flex justify-between items-center">
           <h3 className="font-headline-md text-lg font-bold text-white">Recent Transmissions</h3>
-          <Link href="/admin/messages" className="text-xs text-primary hover:underline font-label-bold uppercase">
+          <Link href="/portal-cbr/messages" className="text-xs text-primary hover:underline font-label-bold uppercase">
             View All
           </Link>
         </div>

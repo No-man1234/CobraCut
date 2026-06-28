@@ -38,7 +38,7 @@ async function createProject(formData: FormData) {
         published: true,
       },
     })
-    revalidatePath('/admin/projects')
+    revalidatePath('/portal-cbr/projects')
     revalidatePath('/work')
     revalidatePath('/')
   } catch (err) {
@@ -52,7 +52,7 @@ async function deleteProject(formData: FormData) {
   if (!id) return
   try {
     await prisma.project.delete({ where: { id } })
-    revalidatePath('/admin/projects')
+    revalidatePath('/portal-cbr/projects')
     revalidatePath('/work')
     revalidatePath('/')
   } catch (err) {

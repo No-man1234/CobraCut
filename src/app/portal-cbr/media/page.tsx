@@ -19,7 +19,7 @@ async function addMedia(formData: FormData) {
         mimeType: 'image/jpeg',
       },
     })
-    revalidatePath('/admin/media')
+    revalidatePath('/portal-cbr/media')
   } catch (err) {
     console.error(err)
   }
@@ -31,7 +31,7 @@ async function deleteMedia(formData: FormData) {
   if (!id) return
   try {
     await prisma.mediaFile.delete({ where: { id } })
-    revalidatePath('/admin/media')
+    revalidatePath('/portal-cbr/media')
   } catch (err) {
     console.error(err)
   }

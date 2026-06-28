@@ -1,4 +1,13 @@
 import Link from 'next/link'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+
+async function logoutAction() {
+  'use server'
+  const cookieStore = await cookies()
+  cookieStore.delete('cobracut_admin_auth')
+  redirect('/')
+}
 
 export const metadata = {
   title: 'CobraCut CMS Admin',
@@ -21,14 +30,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
           <nav className="p-4 space-y-1">
             {[
-              { label: 'Overview', href: '/admin', icon: 'dashboard' },
-              { label: 'Projects', href: '/admin/projects', icon: 'work' },
-              { label: 'Services', href: '/admin/services', icon: 'design_services' },
-              { label: 'Team Members', href: '/admin/team', icon: 'groups' },
-              { label: 'Testimonials', href: '/admin/testimonials', icon: 'reviews' },
-              { label: 'Media Library', href: '/admin/media', icon: 'perm_media' },
-              { label: 'Messages', href: '/admin/messages', icon: 'mail' },
-              { label: 'Contact & Settings', href: '/admin/settings', icon: 'location_on' },
+              { label: 'Overview', href: '/portal-cbr', icon: 'dashboard' },
+              { label: 'Projects', href: '/portal-cbr/projects', icon: 'work' },
+              { label: 'Services', href: '/portal-cbr/services', icon: 'design_services' },
+              { label: 'Team Members', href: '/portal-cbr/team', icon: 'groups' },
+              { label: 'Testimonials', href: '/portal-cbr/testimonials', icon: 'reviews' },
+              { label: 'Media Library', href: '/portal-cbr/media', icon: 'perm_media' },
+              { label: 'Messages', href: '/portal-cbr/messages', icon: 'mail' },
+              { label: 'Contact & Settings', href: '/portal-cbr/settings', icon: 'location_on' },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -42,14 +51,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </nav>
         </div>
 
-        <div className="p-4 border-t border-white/10">
+        <div className="p-4 border-t border-white/10 space-y-2">
           <Link
             href="/"
-            className="flex items-center gap-2 px-4 py-3 rounded-lg text-sm text-white/50 hover:text-white transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
           >
             <span className="material-symbols-outlined text-[18px]">public</span>
             View Live Website
           </Link>
+          <form action={logoutAction}>
+            <button
+              type="submit"
+              className="w-full flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm text-red-400/80 hover:text-red-400 hover:bg-red-500/10 transition-colors text-left"
+            >
+              <span className="material-symbols-outlined text-[18px]">lock</span>
+              Lock Session
+            </button>
+          </form>
         </div>
       </aside>
 

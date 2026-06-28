@@ -23,7 +23,7 @@ async function createTestimonial(formData: FormData) {
         published: true,
       },
     })
-    revalidatePath('/admin/testimonials')
+    revalidatePath('/portal-cbr/testimonials')
     revalidatePath('/')
   } catch (err) {
     console.error(err)
@@ -36,7 +36,7 @@ async function deleteTestimonial(formData: FormData) {
   if (!id) return
   try {
     await prisma.testimonial.delete({ where: { id } })
-    revalidatePath('/admin/testimonials')
+    revalidatePath('/portal-cbr/testimonials')
     revalidatePath('/')
   } catch (err) {
     console.error(err)

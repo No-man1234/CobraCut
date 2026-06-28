@@ -33,7 +33,7 @@ async function updateSettings(formData: FormData) {
       },
     })
     revalidatePath('/contact')
-    revalidatePath('/admin/settings')
+    revalidatePath('/portal-cbr/settings')
     revalidatePath('/')
   } catch (err) {
     console.error('Failed to update site settings:', err)

@@ -9,8 +9,8 @@ async function deleteMessage(formData: FormData) {
   if (!id) return
   try {
     await prisma.contactMessage.delete({ where: { id } })
-    revalidatePath('/admin/messages')
-    revalidatePath('/admin')
+    revalidatePath('/portal-cbr/messages')
+    revalidatePath('/portal-cbr')
   } catch (err) {
     console.error(err)
   }
@@ -26,8 +26,8 @@ async function toggleRead(formData: FormData) {
       where: { id },
       data: { read: !currentRead },
     })
-    revalidatePath('/admin/messages')
-    revalidatePath('/admin')
+    revalidatePath('/portal-cbr/messages')
+    revalidatePath('/portal-cbr')
   } catch (err) {
     console.error(err)
   }

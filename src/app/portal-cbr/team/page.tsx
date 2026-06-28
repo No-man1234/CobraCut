@@ -21,7 +21,7 @@ async function createTeamMember(formData: FormData) {
         photoUrl: photoUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80',
       },
     })
-    revalidatePath('/admin/team')
+    revalidatePath('/portal-cbr/team')
     revalidatePath('/about')
     revalidatePath('/')
   } catch (err) {
@@ -35,7 +35,7 @@ async function deleteTeamMember(formData: FormData) {
   if (!id) return
   try {
     await prisma.teamMember.delete({ where: { id } })
-    revalidatePath('/admin/team')
+    revalidatePath('/portal-cbr/team')
     revalidatePath('/about')
     revalidatePath('/')
   } catch (err) {

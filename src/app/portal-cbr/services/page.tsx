@@ -21,7 +21,7 @@ async function createService(formData: FormData) {
         iconName: iconName || 'campaign',
       },
     })
-    revalidatePath('/admin/services')
+    revalidatePath('/portal-cbr/services')
     revalidatePath('/services')
     revalidatePath('/')
   } catch (err) {
@@ -35,7 +35,7 @@ async function deleteService(formData: FormData) {
   if (!id) return
   try {
     await prisma.service.delete({ where: { id } })
-    revalidatePath('/admin/services')
+    revalidatePath('/portal-cbr/services')
     revalidatePath('/services')
     revalidatePath('/')
   } catch (err) {
