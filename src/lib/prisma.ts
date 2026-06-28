@@ -14,9 +14,10 @@ const pool =
   globalForPrisma.pool ??
   new pg.Pool({
     connectionString,
-    max: 5,
-    idleTimeoutMillis: 30000,
+    max: 1,
+    idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 10000,
+    allowExitOnIdle: true,
   })
 
 const adapter = new PrismaPg(pool)
