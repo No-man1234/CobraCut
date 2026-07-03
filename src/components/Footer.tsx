@@ -13,11 +13,11 @@ export default function Footer() {
               className="flex items-center mb-6"
             >
               <Image
-                src="/Logo-01.png"
+                src="/Logo-01-dark.png"
                 alt="CobraCut Logo"
-                width={200}
-                height={55}
-                className="h-12 w-auto object-contain"
+                width={280}
+                height={80}
+                className="h-16 md:h-20 w-auto object-contain"
               />
             </Link>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-[300px]">

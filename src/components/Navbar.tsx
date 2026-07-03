@@ -43,11 +43,11 @@ export default function Navbar() {
           className="flex items-center py-2"
         >
           <Image
-            src="/Logo-01.png"
+            src="/Logo-01-dark.png"
             alt="CobraCut Logo"
-            width={180}
-            height={50}
-            className="h-10 md:h-12 w-auto object-contain"
+            width={240}
+            height={70}
+            className="h-14 md:h-16 w-auto object-contain"
             priority
           />
         </Link>

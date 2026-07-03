@@ -35,9 +35,9 @@ export default async function AccessPage({ searchParams }: { searchParams: Promi
           <Image
             src="/Logo-01.png"
             alt="CobraCut Logo"
-            width={180}
-            height={50}
-            className="h-10 w-auto object-contain"
+            width={240}
+            height={70}
+            className="h-14 md:h-16 w-auto object-contain"
           />
           <h2 className="text-sm font-black tracking-widest uppercase text-primary">
             Security Gateway

@@ -25,9 +25,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Image
                 src="/Logo-01.png"
                 alt="CobraCut Logo"
-                width={150}
-                height={40}
-                className="h-8 w-auto object-contain"
+                width={200}
+                height={55}
+                className="h-11 md:h-12 w-auto object-contain"
               />
             </Link>
             <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded font-label-bold uppercase tracking-wider">
