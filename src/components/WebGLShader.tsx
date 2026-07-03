@@ -41,10 +41,10 @@ uniform vec2 u_resolution;
 uniform vec2 u_mouse;
 varying vec2 v_texCoord;
 
-// Aggressive Precision Palette
-const vec3 background = vec3(0.961, 0.961, 0.941); // #fafaf5
-const vec3 crimson = vec3(0.725, 0.110, 0.110);    // #b91c1c
-const vec3 amber = vec3(0.961, 0.620, 0.043);      // #f59e0b
+// Reference Precision Palette
+const vec3 background = vec3(0.973, 0.973, 0.973); // #F8F8F8 Warm White
+const vec3 crimson = vec3(1.000, 0.420, 0.000);    // #FF6B00 Electric Orange
+const vec3 amber = vec3(0.000, 0.784, 1.000);      // #00C8FF Cyan Accent
 
 float random(vec2 st) {
     return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
