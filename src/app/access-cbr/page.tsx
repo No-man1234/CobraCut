@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
+import Image from 'next/image'
 
 async function loginAction(formData: FormData) {
   'use server'
@@ -30,13 +31,17 @@ export default async function AccessPage({ searchParams }: { searchParams: Promi
       <div className="absolute w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="w-full max-w-md bg-[#1a1c19]/80 border border-white/10 rounded-2xl p-8 backdrop-blur-xl shadow-2xl relative z-10 space-y-6">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/20 text-primary mb-2">
-            <span className="material-symbols-outlined text-[28px]">lock</span>
-          </div>
-          <h1 className="font-display-xl-mobile text-2xl font-black tracking-tighter uppercase">
-            Cobra<span className="text-primary">Cut</span> Gateway
-          </h1>
+        <div className="flex flex-col items-center space-y-3">
+          <Image
+            src="/Logo-01.png"
+            alt="CobraCut Logo"
+            width={180}
+            height={50}
+            className="h-10 w-auto object-contain"
+          />
+          <h2 className="text-sm font-black tracking-widest uppercase text-primary">
+            Security Gateway
+          </h2>
           <p className="text-white/60 text-xs tracking-wider uppercase font-label-bold">
             Authorized Personnel Only
           </p>

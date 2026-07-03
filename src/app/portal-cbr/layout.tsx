@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 
@@ -20,8 +21,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <aside className="w-full md:w-64 bg-[#1a1c19] border-b md:border-b-0 md:border-r border-white/10 flex flex-col justify-between shrink-0">
         <div>
           <div className="p-6 border-b border-white/10 flex items-center justify-between">
-            <Link href="/" className="font-display-xl-mobile text-2xl font-black tracking-tighter uppercase">
-              Cobra<span className="text-primary">Cut</span>
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/Logo-01.png"
+                alt="CobraCut Logo"
+                width={150}
+                height={40}
+                className="h-8 w-auto object-contain"
+              />
             </Link>
             <span className="text-xs bg-primary/20 text-primary px-2 py-0.5 rounded font-label-bold uppercase tracking-wider">
               CMS

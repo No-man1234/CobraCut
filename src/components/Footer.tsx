@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function Footer() {
   return (
@@ -9,9 +10,15 @@ export default function Footer() {
           <div className="flex flex-col items-start">
             <Link
               href="/"
-              className="font-display-xl-mobile text-[32px] font-black text-primary uppercase tracking-tighter mb-4"
+              className="flex items-center mb-6"
             >
-              CobraCut
+              <Image
+                src="/Logo-01.png"
+                alt="CobraCut Logo"
+                width={200}
+                height={55}
+                className="h-12 w-auto object-contain"
+              />
             </Link>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-[300px]">
               Precision marketing for brands that demand asymmetric growth.

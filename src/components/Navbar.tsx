@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 export default function Navbar() {
@@ -39,9 +40,16 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="font-display-xl-mobile text-[24px] font-black text-primary uppercase tracking-tighter"
+          className="flex items-center py-2"
         >
-          CobraCut
+          <Image
+            src="/Logo-01.png"
+            alt="CobraCut Logo"
+            width={180}
+            height={50}
+            className="h-10 md:h-12 w-auto object-contain"
+            priority
+          />
         </Link>
 
         <div className="hidden md:flex space-x-8">
