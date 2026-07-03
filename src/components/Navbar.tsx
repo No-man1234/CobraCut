@@ -36,7 +36,7 @@ export default function Navbar() {
         scrolled || mobileMenuOpen ? 'shadow-md bg-surface text-on-surface' : 'bg-surface/60 text-on-surface'
       }`}
     >
-      <div className="flex justify-between items-center max-w-max-width mx-auto px-6 md:px-12 h-20">
+      <div className="flex justify-between items-center max-w-max-width mx-auto px-6 md:px-12 h-24">
         <Link
           href="/"
           onClick={() => setMobileMenuOpen(false)}
@@ -45,9 +45,9 @@ export default function Navbar() {
           <Image
             src="/Logo-01-dark.png"
             alt="CobraCut Logo"
-            width={240}
-            height={70}
-            className="h-14 md:h-16 w-auto object-contain"
+            width={300}
+            height={250}
+            className="h-16 md:h-20 w-auto object-contain"
             priority
           />
         </Link>

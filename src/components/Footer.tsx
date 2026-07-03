@@ -15,9 +15,9 @@ export default function Footer() {
               <Image
                 src="/Logo-01-dark.png"
                 alt="CobraCut Logo"
-                width={280}
-                height={80}
-                className="h-16 md:h-20 w-auto object-contain"
+                width={320}
+                height={270}
+                className="h-20 md:h-24 w-auto object-contain"
               />
             </Link>
             <p className="font-body-md text-body-md text-on-surface-variant max-w-[300px]">
